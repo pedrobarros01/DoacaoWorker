@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Doacao.Application/Doacao.Application.csproj" />
+    <Project Path="src/Doacao.Domain/Doacao.Domain.csproj" />
+    <Project Path="src/Doacao.Infra/Doacao.Infra.csproj" />
+    <Project Path="src/Doacao.Logger/Doacao.Logger.csproj" />
+    <Project Path="src/Doacao.Worker/Doacao.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CommonTestUtilities/CommonTestUtilities.csproj" />
+    <Project Path="tests/Doacao.Tests/Doacao.Tests.csproj" />
+  </Folder>
+</Solution>
