@@ -1,4 +1,5 @@
 ﻿using Doacao.Domain.Entities;
+using Doacao.Domain.Exception;
 using Doacao.Domain.Interfaces;
 using Doacao.Domain.Interfaces.Repositories;
 using System;
@@ -14,9 +15,14 @@ namespace Doacao.Domain.DomainService
         {
             _campaignRepository = campaignRepository;
         }
-        public Task<Campanha> GetCampaignActive(Guid externalId)
+        public async Task<Campanha> GetCampaignActive(Guid externalId)
         {
-            throw new NotImplementedException();
+            var campaign = await _campaignRepository.GetByExternalId(externalId);
+            if(campaign.Status != Enum.CampanhaStatus.Ativa)
+            {
+                throw new BusinessException("Campanha não está ativa, logo não pode ser efetuado o processo de doação.");
+            }
+            return campaign;
         }
     }
 }
