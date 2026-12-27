@@ -19,5 +19,10 @@ namespace Doacao.Domain.Entities
         {
             
         }
+
+        public void UpdateValorTotalArrecadado(decimal novoValor)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
