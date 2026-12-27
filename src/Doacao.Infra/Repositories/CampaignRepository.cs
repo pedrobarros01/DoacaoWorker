@@ -14,7 +14,7 @@ public class CampaignRepository(SharedDbContext context) : BaseRepository<Campan
 {
     public async Task<Campanha> GetByExternalId(Guid externalId)
     {
-        var campaign = await BaseQuery().FirstOrDefaultAsync(c => c.ExternalId == externalId);
+        var campaign = await BaseQuery(true).FirstOrDefaultAsync(c => c.ExternalId == externalId);
         if(campaign == null)
           throw new BusinessException("Campanha não encontrada");
         return campaign;
