@@ -1,4 +1,5 @@
 ﻿using Doacao.Domain.Entities;
+using Doacao.Domain.Enum;
 using Doacao.Domain.Exception;
 using Doacao.Domain.Interfaces.Repositories;
 using Doacao.Infra.Data;
