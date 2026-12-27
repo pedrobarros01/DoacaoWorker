@@ -22,6 +22,11 @@ public class Campanha : BaseEntity
 
     public void UpdateValorTotalArrecadado(decimal novoValor)
     {
-        throw new NotImplementedException();
+        if(novoValor <= 0)
+        {
+            throw new ArgumentException("O valor da doação não pode ser 0 ou negativo.");
+        }
+
+        ValorTotalArrecadado += novoValor;
     }
 }
