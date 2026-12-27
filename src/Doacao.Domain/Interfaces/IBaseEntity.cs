@@ -6,6 +6,8 @@ namespace Doacao.Domain.Interfaces
 {
     public interface IBaseEntity
     {
-        Guid Id { get; set; }
+        long Id { get; set; }
+        Guid ExternalId { get; set; }
+
     }
 }

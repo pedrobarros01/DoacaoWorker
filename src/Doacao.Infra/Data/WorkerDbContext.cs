@@ -15,10 +15,11 @@ public class WorkerDbContext : DbContext
     {
     }
     public DbSet<Log> Log { get; set; }
-
+    
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfiguration(new LogMap());
+        
         base.OnModelCreating(modelBuilder);
     }
 }

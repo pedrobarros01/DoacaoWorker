@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Doacao.Infra.Migrations.Shared
 {
     [DbContext(typeof(SharedDbContext))]
-    [Migration("20261227192448_InitialShared")]
-    partial class InitialShared
+    [Migration("20261227202834_InitialDatabase")]
+    partial class InitialDatabase
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -27,9 +27,11 @@ namespace Doacao.Infra.Migrations.Shared
 
             modelBuilder.Entity("Doacao.Domain.Entities.Campanha", b =>
                 {
-                    b.Property<Guid>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<DateTime>("DataFim")
                         .HasColumnType("timestamp with time zone");
@@ -61,7 +63,59 @@ namespace Doacao.Infra.Migrations.Shared
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ExternalId")
+                        .IsUnique();
+
                     b.ToTable("Campanha", (string)null);
+                });
+
+            modelBuilder.Entity("Doacao.Domain.Entities.DoacaoProcessada", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("CampanhaId")
+                        .HasColumnType("bigint");
+
+                    b.Property<Guid>("ExternalId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("IdUsuario")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("ProcessadoEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal>("ValorDoacao")
+                        .HasColumnType("numeric");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CampanhaId");
+
+                    b.HasIndex("ExternalId")
+                        .IsUnique();
+
+                    b.ToTable("DoacaoProcessada", (string)null);
+                });
+
+            modelBuilder.Entity("Doacao.Domain.Entities.DoacaoProcessada", b =>
+                {
+                    b.HasOne("Doacao.Domain.Entities.Campanha", "Campanha")
+                        .WithMany("Doacoes")
+                        .HasForeignKey("CampanhaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Campanha");
+                });
+
+            modelBuilder.Entity("Doacao.Domain.Entities.Campanha", b =>
+                {
+                    b.Navigation("Doacoes");
                 });
 #pragma warning restore 612, 618
         }

@@ -21,7 +21,7 @@ public class CampanhaBuilder
     private Campanha Build()
     {
         var campaign = new Faker<Campanha>("pt_BR")
-             .RuleFor(p => p.Id, faker => faker.Random.Guid())
+             .RuleFor(p => p.Id, faker => faker.Random.Long(1, 100000))
             .RuleFor(p => p.ExternalId, faker => faker.Random.Guid())
             .RuleFor(p => p.Descricao, faker => faker.Random.Word())
             .RuleFor(p => p.Titulo, faker => faker.Random.Word())

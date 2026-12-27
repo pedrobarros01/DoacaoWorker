@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Doacao.Infra.Migrations.Worker
 {
     [DbContext(typeof(WorkerDbContext))]
-    [Migration("20261227192418_InitialWorker")]
-    partial class InitialWorker
+    [Migration("20261227202912_InitialDatabaseWorker")]
+    partial class InitialDatabaseWorker
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -27,9 +27,11 @@ namespace Doacao.Infra.Migrations.Worker
 
             modelBuilder.Entity("Doacao.Domain.Entities.Log", b =>
                 {
-                    b.Property<Guid>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Category")
                         .IsRequired()
@@ -41,6 +43,9 @@ namespace Doacao.Infra.Migrations.Worker
                     b.Property<string>("Exception")
                         .HasColumnType("text");
 
+                    b.Property<Guid>("ExternalId")
+                        .HasColumnType("uuid");
+
                     b.Property<string>("Level")
                         .IsRequired()
                         .HasColumnType("text");
@@ -50,6 +55,9 @@ namespace Doacao.Infra.Migrations.Worker
                         .HasColumnType("text");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ExternalId")
+                        .IsUnique();
 
                     b.ToTable("Log", (string)null);
                 });

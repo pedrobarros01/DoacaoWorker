@@ -1,12 +1,13 @@
 ﻿using System;
 using Microsoft.EntityFrameworkCore.Migrations;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
 namespace Doacao.Infra.Migrations.Worker
 {
     /// <inheritdoc />
-    public partial class InitialWorker : Migration
+    public partial class InitialDatabaseWorker : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -15,17 +16,25 @@ namespace Doacao.Infra.Migrations.Worker
                 name: "Log",
                 columns: table => new
                 {
-                    Id = table.Column<Guid>(type: "uuid", nullable: false),
+                    Id = table.Column<long>(type: "bigint", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     CreatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     Level = table.Column<string>(type: "text", nullable: false),
                     Category = table.Column<string>(type: "text", nullable: false),
                     Message = table.Column<string>(type: "text", nullable: false),
-                    Exception = table.Column<string>(type: "text", nullable: true)
+                    Exception = table.Column<string>(type: "text", nullable: true),
+                    ExternalId = table.Column<Guid>(type: "uuid", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Log", x => x.Id);
                 });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Log_ExternalId",
+                table: "Log",
+                column: "ExternalId",
+                unique: true);
         }
 
         /// <inheritdoc />

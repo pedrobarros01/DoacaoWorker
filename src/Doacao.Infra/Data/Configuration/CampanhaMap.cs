@@ -15,6 +15,11 @@ public class CampanhaMap : IEntityTypeConfiguration<Campanha>
         builder.ToTable("Campanha");
         builder.HasKey(x => x.Id);
 
+        builder.Property(x => x.Id)
+            .ValueGeneratedOnAdd();
+        builder.HasIndex(x => x.ExternalId)
+            .IsUnique();
+
         builder.Property(x => x.Titulo)
             .IsRequired();
 
@@ -32,6 +37,10 @@ public class CampanhaMap : IEntityTypeConfiguration<Campanha>
 
         builder.Property(x => x.ExternalId)
             .IsRequired();
+
+        builder.HasMany(x => x.Doacoes)
+            .WithOne(x => x.Campanha)
+            .HasForeignKey(x => x.CampanhaId);
 
         builder.Property(x => x.Status)
             .IsRequired()

@@ -13,5 +13,13 @@ public class LogMap : IEntityTypeConfiguration<Log>
     {
         builder.ToTable("Log");
         builder.HasKey(x => x.Id);
+
+        builder.HasIndex(x => x.ExternalId)
+            .IsUnique();
+
+        builder.Property(x => x.Id)
+            .ValueGeneratedOnAdd();
+
+
     }
 }

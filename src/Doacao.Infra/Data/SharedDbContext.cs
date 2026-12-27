@@ -16,11 +16,13 @@ public class SharedDbContext : DbContext
         
     }
     public DbSet<Campanha> Campanha { get; set; }
-    
+
+    public DbSet<DoacaoProcessada> Doacao { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfiguration(new CampanhaMap());
+        modelBuilder.ApplyConfiguration(new DoacaoProcessadaMap());
         base.OnModelCreating(modelBuilder);
     }
 }
