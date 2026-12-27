@@ -1,4 +1,6 @@
 ﻿using Doacao.Domain.Enum;
+using Doacao.Domain.Exception;
+using Doacao.Domain.Shared;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -17,8 +19,13 @@ public class DoacaoProcessada : BaseEntity
         
     }
 
-    public void Create()
+    public void Create(decimal ValorDoacao, Guid IdUsuario)
     {
-        throw new NotImplementedException();
+        base.CreateBaseEntity();
+        AssertionConcern.AssertTrue(ValorDoacao <= 0, "O valor da doação deve ser maior que zero.");
+        AssertionConcern.AssertTrue(IdUsuario == Guid.Empty, "O Id do usuário não pode ser vazio.");
+        this.ValorDoacao = ValorDoacao;
+        this.IdUsuario = IdUsuario;
+        this.ProcessadoEm = DateTime.Now;
     }
 }

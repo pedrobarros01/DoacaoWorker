@@ -37,7 +37,6 @@ public class Campanha : BaseEntity
         {
             throw new BusinessException("A doação não pode ser nula.");
         }
-
         Doacoes.Add(donate);
     }
 }
