@@ -1,4 +1,5 @@
 ﻿using Doacao.Domain.Enum;
+using Doacao.Domain.Exception;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -30,8 +31,13 @@ public class Campanha : BaseEntity
         ValorTotalArrecadado += novoValor;
     }
 
-    public void AddDonate(DoacaoProcessada? doacaoNula)
+    public void AddDonate(DoacaoProcessada? donate)
     {
-        throw new NotImplementedException();
+        if(donate == null)
+        {
+            throw new BusinessException("A doação não pode ser nula.");
+        }
+
+        Doacoes.Add(donate);
     }
 }

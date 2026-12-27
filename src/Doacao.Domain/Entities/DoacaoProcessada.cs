@@ -17,5 +17,8 @@ public class DoacaoProcessada : BaseEntity
         
     }
 
-    
+    public void Create()
+    {
+        throw new NotImplementedException();
+    }
 }
