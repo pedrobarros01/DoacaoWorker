@@ -29,4 +29,9 @@ public class Campanha : BaseEntity
 
         ValorTotalArrecadado += novoValor;
     }
+
+    public void AddDonate(DoacaoProcessada? doacaoNula)
+    {
+        throw new NotImplementedException();
+    }
 }
