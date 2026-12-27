@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Doacao.Domain\Doacao.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Doacao.Infra\Doacao.Infra.csproj" />
   </ItemGroup>
 
 </Project>
