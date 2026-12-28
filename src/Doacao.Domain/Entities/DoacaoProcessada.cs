@@ -25,7 +25,7 @@ public class DoacaoProcessada : BaseEntity
         AssertionConcern.AssertTrue(IdUsuario == Guid.Empty, "O Id do usuário não pode ser vazio.");
         this.ValorDoacao = ValorDoacao;
         this.IdUsuario = IdUsuario;
-        this.ProcessadoEm = DateTime.Now;
+        this.ProcessadoEm = DateTime.UtcNow;
     }
     public DoacaoProcessada(decimal ValorDoacao, Guid IdUsuario, Campanha Campanha)
     {
@@ -35,7 +35,7 @@ public class DoacaoProcessada : BaseEntity
         this.ValorDoacao = ValorDoacao;
         this.IdUsuario = IdUsuario;
         this.Campanha = Campanha;
-        this.ProcessadoEm = DateTime.Now;
+        this.ProcessadoEm = DateTime.UtcNow;
     }
 
     
