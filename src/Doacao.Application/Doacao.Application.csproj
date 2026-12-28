@@ -5,5 +5,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
-
+	<ItemGroup>
+		<ProjectReference Include="..\Doacao.Domain\Doacao.Domain.csproj" />
+		<ProjectReference Include="..\submodule\Ong.Shared\Ong.Shared.csproj" />
+	</ItemGroup>
 </Project>

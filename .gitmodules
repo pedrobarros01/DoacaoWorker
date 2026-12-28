@@ -1,0 +1,3 @@
+[submodule "src/submodule/Ong.Shared"]
+	path = src/submodule/Ong.Shared
+	url = https://github.com/pedrobarros01/Ong.Shared.git

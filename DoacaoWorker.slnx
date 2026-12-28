@@ -6,6 +6,9 @@
     <Project Path="src/Doacao.Logger/Doacao.Logger.csproj" />
     <Project Path="src/Doacao.Worker/Doacao.Worker.csproj" />
   </Folder>
+  <Folder Name="/src/submodule/">
+    <Project Path="src/submodule/Ong.Shared/Ong.Shared.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/CommonTestUtilities/CommonTestUtilities.csproj" />
     <Project Path="tests/Doacao.Tests/Doacao.Tests.csproj" />
