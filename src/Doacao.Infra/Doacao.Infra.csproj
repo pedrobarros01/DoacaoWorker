@@ -21,7 +21,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Doacao.Application\Doacao.Application.csproj" />
     <ProjectReference Include="..\Doacao.Domain\Doacao.Domain.csproj" />
+    <ProjectReference Include="..\submodule\Ong.Shared\Ong.Shared.csproj" />
   </ItemGroup>
 
 </Project>
