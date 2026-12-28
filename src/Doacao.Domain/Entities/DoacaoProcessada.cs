@@ -18,8 +18,7 @@ public class DoacaoProcessada : BaseEntity
     {
         
     }
-
-    public void Create(decimal ValorDoacao, Guid IdUsuario)
+    public DoacaoProcessada(decimal ValorDoacao, Guid IdUsuario)
     {
         base.CreateBaseEntity();
         AssertionConcern.AssertTrue(ValorDoacao <= 0, "O valor da doação deve ser maior que zero.");
@@ -28,4 +27,16 @@ public class DoacaoProcessada : BaseEntity
         this.IdUsuario = IdUsuario;
         this.ProcessadoEm = DateTime.Now;
     }
+    public DoacaoProcessada(decimal ValorDoacao, Guid IdUsuario, Campanha Campanha)
+    {
+        base.CreateBaseEntity();
+        AssertionConcern.AssertTrue(ValorDoacao <= 0, "O valor da doação deve ser maior que zero.");
+        AssertionConcern.AssertTrue(IdUsuario == Guid.Empty, "O Id do usuário não pode ser vazio.");
+        this.ValorDoacao = ValorDoacao;
+        this.IdUsuario = IdUsuario;
+        this.Campanha = Campanha;
+        this.ProcessadoEm = DateTime.Now;
+    }
+
+    
 }

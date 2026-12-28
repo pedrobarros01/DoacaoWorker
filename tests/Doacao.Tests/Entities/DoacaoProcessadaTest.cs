@@ -1,4 +1,5 @@
 ﻿using CommonTestUtilities.Entities;
+using Doacao.Domain.Entities;
 using Doacao.Domain.Exception;
 using Doacao.Tests.Fixture;
 using System;
@@ -21,7 +22,7 @@ public class DoacaoProcessadaTest
     {
         // Act
         var doacao = _donateBuilder.Build();
-        doacao.Create(100.00m, Guid.NewGuid());
+        var doacaoProcessada = new DoacaoProcessada(doacao.ValorDoacao, doacao.IdUsuario);
         // Assert
         Assert.NotNull(doacao);
         Assert.True(doacao.Id > 0);
@@ -40,7 +41,7 @@ public class DoacaoProcessadaTest
         Assert.Throws<BusinessException>(() =>
         {
             var doacao = _donateBuilder.Build(valorDoacao);
-            doacao.Create(valorDoacao, Guid.NewGuid());
+            var doacaoProcessada = new DoacaoProcessada(doacao.ValorDoacao, doacao.IdUsuario);
         });
     }
 }
