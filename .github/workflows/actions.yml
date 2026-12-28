@@ -84,8 +84,8 @@ jobs:
             --from-literal=RabbitMQ__Password="${{ secrets.RABBITMQ_PASSWORD }}" \
             --dry-run=client -o yaml | kubectl apply -f -
           kubectl apply -f ./k8s/
-          kubectl set image deployment/$DEPLOYMENT_NAME $CONTAINER_NAME=$REGISTRY/$REPOSITORY:$CLEAN_TAG
-          kubectl rollout status deployment/$DEPLOYMENT_NAME
+          kubectl set image deployment/$DEPLOYMENT_NAME $CONTAINER_NAME=$REGISTRY/$REPOSITORY:$CLEAN_TAG -n ${{ env.NAMESPACE }}
+          kubectl rollout status deployment/$DEPLOYMENT_NAME -n ${{ env.NAMESPACE }}
 
       - name: Publicando relatório de teste
         uses: dorny/test-reporter@v1
