@@ -3,6 +3,7 @@ using CommonTestUtilities.Entities;
 using Doacao.Application.UseCases.Donate.AddDonate;
 using Doacao.Domain.DomainService;
 using Doacao.Domain.Exception;
+using Doacao.Infra.Persistence;
 using Doacao.Infra.Repositories;
 using Doacao.Tests.Fixture;
 using Ong.Shared.Events;
@@ -32,7 +33,8 @@ public class AddDonateUseCaseTest
         var campanhaRepository = new CampaignRepository(context);
         var campanhaDomainService = new CampaignDomainService(campanhaRepository);
         var donateDomainService = new DonateDomainService();
-        var addDonateUseCase = new AddDonateUseCase(campanhaDomainService, donateDomainService);
+        var unitOfWork = new UnitOfWork(context);
+        var addDonateUseCase = new AddDonateUseCase(campanhaDomainService, donateDomainService, unitOfWork);
 
         // Act
         var result = await addDonateUseCase.Execute(new DoacaoRecebidaEvent
@@ -64,7 +66,8 @@ public class AddDonateUseCaseTest
         var campanhaRepository = new CampaignRepository(context);
         var campanhaDomainService = new CampaignDomainService(campanhaRepository);
         var donateDomainService = new DonateDomainService();
-        var addDonateUseCase = new AddDonateUseCase(campanhaDomainService, donateDomainService);
+        var unitOfWork = new UnitOfWork(context);
+        var addDonateUseCase = new AddDonateUseCase(campanhaDomainService, donateDomainService, unitOfWork);
 
         // Act
         var result = await addDonateUseCase.Execute(new DoacaoRecebidaEvent
@@ -96,7 +99,8 @@ public class AddDonateUseCaseTest
         var campanhaRepository = new CampaignRepository(context);
         var campanhaDomainService = new CampaignDomainService(campanhaRepository);
         var donateDomainService = new DonateDomainService();
-        var addDonateUseCase = new AddDonateUseCase(campanhaDomainService, donateDomainService);
+        var unitOfWork = new UnitOfWork(context);
+        var addDonateUseCase = new AddDonateUseCase(campanhaDomainService, donateDomainService, unitOfWork);
 
         // Act
         await Assert.ThrowsAsync<BusinessException>(() => addDonateUseCase.Execute(new DoacaoRecebidaEvent
@@ -119,9 +123,10 @@ public class AddDonateUseCaseTest
         var doacao2 = _donateBuilder.Build();
         var context = await ContextBuilder.GenerateContext(campanhas: [campanha]);
         var campanhaRepository = new CampaignRepository(context);
+        var unitOfWork = new UnitOfWork(context); 
         var campanhaDomainService = new CampaignDomainService(campanhaRepository);
         var donateDomainService = new DonateDomainService();
-        var addDonateUseCase = new AddDonateUseCase(campanhaDomainService, donateDomainService);
+        var addDonateUseCase = new AddDonateUseCase(campanhaDomainService, donateDomainService, unitOfWork);
 
         // Act
         await Assert.ThrowsAsync<BusinessException>(() => addDonateUseCase.Execute(new DoacaoRecebidaEvent
@@ -146,7 +151,8 @@ public class AddDonateUseCaseTest
         var campanhaRepository = new CampaignRepository(context);
         var campanhaDomainService = new CampaignDomainService(campanhaRepository);
         var donateDomainService = new DonateDomainService();
-        var addDonateUseCase = new AddDonateUseCase(campanhaDomainService, donateDomainService);
+        var unitOfWork = new UnitOfWork(context);
+        var addDonateUseCase = new AddDonateUseCase(campanhaDomainService, donateDomainService, unitOfWork);
 
         // Act
         await Assert.ThrowsAsync<BusinessException>(() => addDonateUseCase.Execute(new DoacaoRecebidaEvent

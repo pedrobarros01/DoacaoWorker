@@ -1,4 +1,5 @@
 ﻿using Doacao.Domain.Interfaces;
+using Doacao.Domain.Interfaces.Repositories;
 using Doacao.Domain.Views;
 using Ong.Shared.Events;
 using System;
@@ -11,14 +12,23 @@ namespace Doacao.Application.UseCases.Donate.AddDonate
     {
         private readonly ICampaignDomainService _campaignDomainService;
         private readonly IDonateDomainService _donateDomainService;
-        public AddDonateUseCase(ICampaignDomainService campaignDomainService, IDonateDomainService donateDomainService)
+        private readonly IUnitOfWork _unitOfWork;
+        public AddDonateUseCase(ICampaignDomainService campaignDomainService, IDonateDomainService donateDomainService, IUnitOfWork unitOfWork)
         {
             _campaignDomainService = campaignDomainService;
             _donateDomainService = donateDomainService;
+            _unitOfWork = unitOfWork;
         }
-        public Task<ProcessResponseWorker> Execute(DoacaoRecebidaEvent @event)
+        public async Task<ProcessResponseWorker> Execute(DoacaoRecebidaEvent @event)
         {
-            throw new NotImplementedException();
+            var campaign = await _campaignDomainService.GetCampaignActive(@event.CampanhaId);
+            var donate = await _donateDomainService.CreateDonate(@event.ValorDoacao, @event.IdUsuario);
+            campaign.AddDonate(donate);
+            campaign.UpdateValorTotalArrecadado(donate.ValorDoacao);
+            campaign = await _campaignDomainService.UpdateCampaign(campaign);
+            await _unitOfWork.Commit();
+            return new ProcessResponseWorker(campaign, donate.ExternalId, donate.ValorDoacao, campaign.ValorTotalArrecadado, donate.IdUsuario);
+
         }
     }
 }

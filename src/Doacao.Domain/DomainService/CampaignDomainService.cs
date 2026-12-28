@@ -24,5 +24,11 @@ namespace Doacao.Domain.DomainService
             }
             return campaign;
         }
+
+        public Task<Campanha> UpdateCampaign(Campanha campaign)
+        {
+            var updatedCampaign = _campaignRepository.Update(campaign);
+            return Task.FromResult(updatedCampaign);
+        }
     }
 }

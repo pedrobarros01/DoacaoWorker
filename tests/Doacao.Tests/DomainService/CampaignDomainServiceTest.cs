@@ -57,4 +57,16 @@ public class CampaignDomainServiceTest
 
         await Assert.ThrowsAsync<BusinessException>(() => domainService.GetCampaignActive(Guid.NewGuid()));
     }
+    [Fact]
+    public async Task CampaignDomainService_ShouldUpdateCampaign()
+    {
+        var campanha = _campaignBuilder.Build(Domain.Enum.CampanhaStatus.Ativa);
+        var context = await ContextBuilder.GenerateContext(null, [campanha]);
+        var repository = new CampaignRepository(context);
+        var domainService = new CampaignDomainService(repository);
+        campanha.Status = Domain.Enum.CampanhaStatus.Cancelada;
+        var updatedCampaign = await domainService.UpdateCampaign(campanha);
+        Assert.NotNull(updatedCampaign);
+        Assert.Equal(Domain.Enum.CampanhaStatus.Cancelada, updatedCampaign.Status);
+    }
 }
