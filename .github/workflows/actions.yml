@@ -74,7 +74,7 @@ jobs:
           DEPLOYMENT_NAME: ${{env.DEPLOYMENT_NAME}}
           CONTAINER_NAME: ${{env.CONTAINER_NAME}}
         run: |
-          echo $CLEAN_TAG
+          CLEAN_TAG=$(echo $IMAGE_VERSION_TAG| sed 's/^v//')
           echo $REGISTRY/$REPOSITORY:$CLEAN_TAG
           aws eks update-kubeconfig --region ${{vars.AWS_REGION}} --name ${{vars.CLUSTER_NAME}}
           kubectl create namespace ${{ env.NAMESPACE }} --dry-run=client -o yaml | kubectl apply -f -
@@ -87,7 +87,6 @@ jobs:
             --dry-run=client -o yaml | kubectl apply -f -
           kubectl apply -f ./k8s/
           kubectl set image deployment/$DEPLOYMENT_NAME $CONTAINER_NAME=$REGISTRY/$REPOSITORY:$CLEAN_TAG -n ${{ env.NAMESPACE }}
-          kubectl get deployment <deployment-name> -n ${{ env.NAMESPACE }} -o yaml 
           kubectl rollout status deployment/$DEPLOYMENT_NAME -n ${{ env.NAMESPACE }}
 
       - name: Publicando relatório de teste
