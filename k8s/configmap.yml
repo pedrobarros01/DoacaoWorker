@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: doacao-worker-config
-  namespace: doacao
+  namespace: solidarity
 data:
   RabbitMQ__KeyQueueDonateReceived: "donate-received"
   ApplyCampaignMigration: "true"
