@@ -80,6 +80,7 @@ jobs:
           kubectl create namespace ${{ env.NAMESPACE }} --dry-run=client -o yaml | kubectl apply -f -
            kubectl create secret generic doacao-worker-secret -n ${{ env.NAMESPACE }} \
             --from-literal=ConnectionStrings__DefaultConnection="Host=${{ secrets.DB_HOST }};Database=${{ secrets.DB_NAME }};Username=${{ secrets.DB_USERNAME }};Password=${{ secrets.DB_PASSWORD }}" \
+            --from-literal=ApplyCampaignMigration="${{secrets.ApplyCampaignMigration}}" \
             --from-literal=RabbitMQ__Host="${{ secrets.RABBITMQ_HOST }}" \
             --from-literal=RabbitMQ__VirtualHost="${{ secrets.RABBITMQ_VIRTUAL_HOST }}" \
             --from-literal=RabbitMQ__Username="${{ secrets.RABBITMQ_USERNAME }}" \
