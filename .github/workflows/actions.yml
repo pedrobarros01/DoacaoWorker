@@ -10,7 +10,7 @@ on:
 
 env:
   AWS_REPOSITORY: doacao
-  NAMESPACE: doacao
+  NAMESPACE: solidarity
   DEPLOYMENT_NAME: doacao-worker
   CONTAINER_NAME: doacao-worker-container
 
